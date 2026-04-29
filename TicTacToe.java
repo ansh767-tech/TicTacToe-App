@@ -1,42 +1,29 @@
+import java.util.Scanner;
+
 /*
- * TicTacToe - UC1
- * Displays an empty 3x3 Tic-Tac-Toe board.
- * Concepts used: 2D Array, Nested Loops, Initialization, Console Formatting
+ * TicTacToe - UC3
+ * Reads a slot number (1–9) entered by the user.
+ * Focus: Input handling without validation.
  */
 
 public class TicTacToe {
 
-    // 3x3 board declaration
-    static char[][] board = new char[3][3];
-
     // Entry point
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
+
+        int slot = getUserSlot();
+        System.out.println("Slot entered: " + slot);
+
     }
 
-    // Initialize all cells with '-'
-    static void initializeBoard() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                board[row][col] = '-';
-            }
-        }
-    }
+    // Reads slot input from user
+    static int getUserSlot() {
 
-    // Print board in grid format
-    static void printBoard() {
-        System.out.println("-------------");
+        Scanner sc = new Scanner(System.in);
 
-        for (int row = 0; row < 3; row++) {
-            System.out.print("| ");
+        System.out.print("Enter slot number (1-9): ");
+        int slot = sc.nextInt();
 
-            for (int col = 0; col < 3; col++) {
-                System.out.print(board[row][col] + " | ");
-            }
-
-            System.out.println();
-            System.out.println("-------------");
-        }
+        return slot;
     }
 }
