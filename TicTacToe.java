@@ -1,41 +1,36 @@
 /*
- * TicTacToe - UC5
- * Validates whether a move is within bounds and the cell is empty.
- * Concepts: Conditional logic, boundary checking, defensive programming
+ * TicTacToe - UC6
+ * Places a player's symbol on the board at the given position.
+ * Concepts: State update, array indexing, reusable methods
  */
 
 public class TicTacToe {
 
-    // Pre-filled board for testing
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
 
-        // Test cases
-        System.out.println(isValidMove(1, 1)); // true
-        System.out.println(isValidMove(3, 0)); // false (out of bounds)
+        // Initialize board first (important)
+        initializeBoard();
 
-        board[1][1] = 'X';
-        System.out.println(isValidMove(1, 1)); // false (already filled)
+        // Place a sample move
+        placeMove(0, 0, 'X');
+
+        // Verify update
+        System.out.println("Cell (0,0): " + board[0][0]);
     }
 
-    // Validation logic
-    static boolean isValidMove(int row, int col) {
-
-        // Check boundaries
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
+    // Fill board with '-'
+    static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = '-';
+            }
         }
+    }
 
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    // Place symbol at given position
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
