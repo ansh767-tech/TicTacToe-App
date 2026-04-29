@@ -1,36 +1,75 @@
+import java.util.Random;
+
 /*
- * TicTacToe - UC6
- * Places a player's symbol on the board at the given position.
- * Concepts: State update, array indexing, reusable methods
+ * TicTacToe - UC7
+ * Computer makes a random valid move.
+ * Concepts: Random generation, loop until valid, logic reuse
  */
 
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+
+    static char computerSymbol = 'O';
 
     public static void main(String[] args) {
-
-        // Initialize board first (important)
-        initializeBoard();
-
-        // Place a sample move
-        placeMove(0, 0, 'X');
-
-        // Verify update
-        System.out.println("Cell (0,0): " + board[0][0]);
+        computerMove();
+        printBoard();
     }
 
-    // Fill board with '-'
-    static void initializeBoard() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
+    // Computer generates random valid move
+    static void computerMove() {
+        Random rand = new Random();
+
+        while (true) {
+            int slot = rand.nextInt(9) + 1; // 1–9
+
+            int row = getRowFromSlot(slot);
+            int col = getColFromSlot(slot);
+
+            if (isValidMove(row, col)) {
+                placeMove(row, col, computerSymbol);
+                System.out.println("Computer chose slot: " + slot);
+                break;
             }
         }
     }
 
-    // Place symbol at given position
+    // Slot → Row
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    // Slot → Column
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
+    }
+
+    // Validate move
+    static boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
+        return board[row][col] == '-';
+    }
+
+    // Place move
     static void placeMove(int row, int col, char symbol) {
         board[row][col] = symbol;
+    }
+
+    // Print board
+    static void printBoard() {
+        System.out.println("-------------");
+        for (int i = 0; i < 3; i++) {
+            System.out.print("| ");
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " | ");
+            }
+            System.out.println();
+            System.out.println("-------------");
+        }
     }
 }
