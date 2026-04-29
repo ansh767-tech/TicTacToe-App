@@ -1,53 +1,68 @@
 /*
  * TicTacToe
- * UC9 checks whether a player has won by examining
- * rows, columns, and diagonals.
+ * UC10 checks whether the game has ended in a draw
+ * (no empty cells AND no winner).
  */
 
 public class TicTacToe {
 
     static char[][] board = {
-        {'X', 'X', 'X'},
-        {'-', 'O', '-'},
-        {'O', '-', '-'}
+        {'X', 'O', 'X'},
+        {'X', 'O', 'O'},
+        {'O', 'X', 'X'}
     };
 
     public static void main(String[] args) {
-        System.out.println(hasWon('X'));
+        System.out.println(isDraw());
     }
 
+    // Draw = board full AND no winner
+    static boolean isDraw() {
+
+        // If someone has already won → not a draw
+        if (hasWon('X') || hasWon('O')) {
+            return false;
+        }
+
+        // Check for any empty cell
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    // Reuse UC9 logic
     static boolean hasWon(char symbol) {
 
-        // Check rows
-        for (int row = 0; row < 3; row++) {
-            if (board[row][0] == symbol &&
-                board[row][1] == symbol &&
-                board[row][2] == symbol) {
+        // Rows
+        for (int i = 0; i < 3; i++)
+            if (board[i][0] == symbol &&
+                board[i][1] == symbol &&
+                board[i][2] == symbol)
                 return true;
-            }
-        }
 
-        // Check columns
-        for (int col = 0; col < 3; col++) {
-            if (board[0][col] == symbol &&
-                board[1][col] == symbol &&
-                board[2][col] == symbol) {
+        // Columns
+        for (int i = 0; i < 3; i++)
+            if (board[0][i] == symbol &&
+                board[1][i] == symbol &&
+                board[2][i] == symbol)
                 return true;
-            }
-        }
 
-        // Check diagonals
+        // Diagonals
         if (board[0][0] == symbol &&
             board[1][1] == symbol &&
-            board[2][2] == symbol) {
+            board[2][2] == symbol)
             return true;
-        }
 
         if (board[0][2] == symbol &&
             board[1][1] == symbol &&
-            board[2][0] == symbol) {
+            board[2][0] == symbol)
             return true;
-        }
 
         return false;
     }
