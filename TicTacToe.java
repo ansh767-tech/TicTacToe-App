@@ -1,29 +1,41 @@
-import java.util.Scanner;
-
 /*
- * TicTacToe - UC3
- * Reads a slot number (1–9) entered by the user.
- * Focus: Input handling without validation.
+ * TicTacToe - UC5
+ * Validates whether a move is within bounds and the cell is empty.
+ * Concepts: Conditional logic, boundary checking, defensive programming
  */
 
 public class TicTacToe {
 
-    // Entry point
+    // Pre-filled board for testing
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+
     public static void main(String[] args) {
 
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        // Test cases
+        System.out.println(isValidMove(1, 1)); // true
+        System.out.println(isValidMove(3, 0)); // false (out of bounds)
 
+        board[1][1] = 'X';
+        System.out.println(isValidMove(1, 1)); // false (already filled)
     }
 
-    // Reads slot input from user
-    static int getUserSlot() {
+    // Validation logic
+    static boolean isValidMove(int row, int col) {
 
-        Scanner sc = new Scanner(System.in);
+        // Check boundaries
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-        System.out.print("Enter slot number (1-9): ");
-        int slot = sc.nextInt();
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
 
-        return slot;
+        return true;
     }
 }
